@@ -18,18 +18,10 @@
 
 ## Try it
 
-**Just the app, no computer** (the quickest way to see it on your TV; not tried on other TVs yet, so tell us how it went):
-
-1. Install the free *Downloader* app from the Play Store, and allow it to install apps when the TV asks.
-2. In Downloader, open `https://github.com/Delaybrain/glasshouse/releases/latest/download/glasshouse.apk` and install it.
-3. Open Glasshouse from your apps. So that the remote's Home button brings it up, turn on *Glasshouse: remote buttons* under Settings → System → Accessibility. If Android greys it out as a *restricted setting* (Android 13 and newer, for apps not from the Play Store), allow it under Settings → Apps → Glasshouse first, if your TV offers that, or use the computer way below.
-
-Nothing on your TV is turned off this way, and uninstalling Glasshouse like any app puts everything back. A few extras need permissions only a computer can give (see [what install.sh grants](#what-installsh-grants-and-why)); without them, just those stay off.
-
-**With a computer**, for everything: let an AI coding agent set it up with the [setup prompt](#first-setup-with-an-ai-assistant), or [install it by hand](#install-by-hand) with `install.sh`. That also gives you the extras, HomeGuard turning itself back on after updates, and, if you want, a [cleaned-up TV](#cleaning-up-the-tv).
+You need a computer on the same Wi-Fi as the TV. The easiest way: let an AI coding agent set it up with the [setup prompt](#first-setup-with-an-ai-assistant), and just press OK on the remote when it asks. Or [install it by hand](#install-by-hand) with `install.sh`. Either way, `undo.sh` takes it off again and brings your TV's own home screen back.
 
 > [!IMPORTANT]
-> **Tested on one TV so far:** a PEAQ 65GQU-5024C (built by Changhong, MediaTek chip, Google TV on Android 14, 1.9 GB RAM). The APK in [Releases](https://github.com/Delaybrain/glasshouse/releases) is exactly what runs there. It should run on other Android TVs (the photo features need Android 10), but remotes differ: if a button does nothing, set it under Settings → **Remote buttons**. Runs on yours, or doesn't? Tell us with the [device report](https://github.com/Delaybrain/glasshouse/issues/new?template=device.yml).
+> **Tested on one TV so far:** a PEAQ 65GQU-5024C (built by Changhong, MediaTek chip, Google TV on Android 14, 1.9 GB RAM). The APK in [Releases](https://github.com/Delaybrain/glasshouse/releases) is exactly what runs there; on another TV the setup builds it from this code instead, so it can be fitted to that TV. It should run on other Android TVs (the photo features need Android 10), but remotes differ: if a button does nothing, set it under Settings → **Remote buttons**. Runs on yours, or doesn't? Tell us with the [device report](https://github.com/Delaybrain/glasshouse/issues/new?template=device.yml).
 
 Turning off system apps (the cleanup) or Google TV's own home screen is where the risk is: a few TVs got stuck at the logo or kept restarting. Glasshouse's scripts never do either without asking you first, and they turn apps off, never uninstall them, so `undo.sh` can bring them back. Free hobby project, use at your own risk, see the [Disclaimer](#disclaimer).
 
