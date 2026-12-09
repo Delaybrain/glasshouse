@@ -1804,26 +1804,35 @@ public class MainActivity extends Activity {
     // Google TV's input player, that goes first, because some Google TVs ship com.android.tv as a stub
     // that starts fine but only says "Hello World!" (issue #5).
     private void openInput(String id) {
-        if (getSharedPreferences(PREFS, 0).getBoolean(InputPlayer.PREF, false)) {
+        openInput(this, id, false);
+    }
+
+    // newTask: from outside the home screen's task (the input list over another app), so the HDMI player
+    // goes into the home screen's task as it does from a pill, and Back from it comes home.
+    static void openInput(Context c, String id, boolean newTask) {
+        if (c.getSharedPreferences(PREFS, 0).getBoolean(InputPlayer.PREF, false)) {
             try {
-                startActivity(new Intent(this, InputPlayer.class).putExtra(InputPlayer.INPUT, id));
+                Intent p = new Intent(c, InputPlayer.class).putExtra(InputPlayer.INPUT, id);
+                if (newTask) p.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                c.startActivity(p);
                 return;
             } catch (Exception ignored) {} // then the TV's player, as below
         }
+        PackageManager pm = c.getPackageManager();
         Intent view = new Intent(Intent.ACTION_VIEW, TvContract.buildChannelUriForPassthroughInput(id));
         List<Intent> tries = new ArrayList<>();
-        ResolveInfo def = getPackageManager().resolveActivity(view, PackageManager.MATCH_DEFAULT_ONLY);
+        ResolveInfo def = pm.resolveActivity(view, PackageManager.MATCH_DEFAULT_ONLY);
         if (def != null && def.activityInfo != null && INPUT_PLAYER.equals(def.activityInfo.packageName))
             tries.add(new Intent(view).setClassName(INPUT_PLAYER, def.activityInfo.name));
         for (String[] live : LIVE_TV) {
             Intent t = new Intent(view).setClassName(live[0], live[1]);
-            if (t.resolveActivity(getPackageManager()) != null) tries.add(t);
+            if (t.resolveActivity(pm) != null) tries.add(t);
         }
         tries.add(view);
         for (Intent t : tries) {
             t.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             try {
-                startActivity(t);
+                c.startActivity(t);
                 return;
             } catch (Exception ignored) {}
         }
@@ -3359,7 +3368,9 @@ public class MainActivity extends Activity {
             if (RemoteKeys.APPS.equals(action)) showAllApps();
             else if (RemoteKeys.LIVE.equals(action)) openLiveTv();
             else {
-                Intent i = RemoteKeys.CONTROL.equals(action) ? new Intent(this, ControlCenter.class) : HomeGuard.accountSettings(this);
+                Intent i = RemoteKeys.CONTROL.equals(action) ? new Intent(this, ControlCenter.class)
+                        : RemoteKeys.INPUTS.equals(action) ? new Intent(this, InputPicker.class).putExtra(InputPicker.FRONT, getPackageName())
+                        : HomeGuard.accountSettings(this);
                 try { startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception ignored) {}
             }
             return true;

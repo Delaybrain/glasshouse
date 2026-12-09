@@ -80,6 +80,14 @@
             android:taskAffinity="com.delaybrain.glasshouse.control"
             android:excludeFromRecents="true"
             android:launchMode="singleTask" />
+        <!-- The remote's input button, when it's set to "Inputs" under Settings > Remote buttons: a glass
+             list of inputs over whatever is on. Its own task, like Control Center. -->
+        <activity android:name=".InputPicker"
+            android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"
+            android:taskAffinity="com.delaybrain.glasshouse.inputs"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask" />
         <!-- The screensaver: pick it in Settings > System > Ambient mode, or with
              adb shell settings put secure screensaver_components com.delaybrain.glasshouse/.Screensaver -->
         <!-- An HDMI input full screen in Glasshouse's look (Settings > HDMI inputs), instead of the TV's player. -->

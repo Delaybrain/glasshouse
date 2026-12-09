@@ -75,6 +75,20 @@ of one CPU core. It starts when the TV starts, so after turning it back on, rest
 For YouTube alone there is a way without it: in YouTube on the TV, *Settings → Link with TV code*,
 and on the phone *Settings → Watch on TV → Enter TV code*.
 
+**The TV shows up but won't connect, or stopped showing up after a while?** Two things broke it on
+the tested PEAQ, neither of them the cleanup:
+
+- **Android 14 froze it.** Apps that sit in the background get frozen to save power, and the cast
+  receiver was one of them: frozen, it can't answer the phone. Turn that off with Developer options
+  → *Suspend execution for cached apps* → *Disabled*, or `adb shell settings put global
+  cached_apps_freezer disabled`, then restart the TV. On the PEAQ that cost nothing measurable
+  (Glasshouse stayed at 0.1 % janky frames). Undo: `adb shell settings delete global
+  cached_apps_freezer` and restart.
+- **It missed a switch between Wi-Fi and the network cable.** Each one gives the TV its own address,
+  and the receiver kept announcing the old one. Restart the TV after plugging the cable in or out.
+  adb works over the cable too (`adb connect <the cable's address>:5555`), so there's no need to
+  switch to Wi-Fi for it.
+
 ## A package name is not always the app
 
 A package name doesn't always say what the app is. Prime Video, for example, installs as

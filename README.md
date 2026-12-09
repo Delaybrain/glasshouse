@@ -35,6 +35,7 @@ Turning off system apps (the cleanup) or Google TV's own home screen is where th
 - **Status bar you choose.** Clock, network (Wi-Fi bars or a cable), date, CPU speed, RAM, download speed, off timer.
 - **Remote buttons that work.** Home, the settings gear, the apps button and the TV button are caught before Google TV takes them (an accessibility service, *HomeGuard*). Hold Home for the apps you used last. Another remote? Set which button does what on the TV, under Settings → Remote buttons.
 - **Control Center** on the gear button: Bluetooth, network, picture, sound, an off timer, when the screensaver and sleep start.
+- **Inputs on glass**, if you like: give the remote's input button the job *Inputs* (Settings → Remote buttons) and it opens a glass list over whatever is on, with the home screen, Live TV and your HDMI inputs by name, and the TV's own list for antenna, cable or satellite.
 - **Kids lock.** A PIN for the apps you pick. It also asks when an app is opened by voice or a link.
 - **Photos from your phone.** Scan a QR code on the TV, pick photos on your phone (or drop them in on a computer) for the screensaver or the wallpaper. A tiny web server runs on the TV only while that card is open.
 - **Screensaver** with a big clock over your apps' colours, or your photos.
@@ -175,10 +176,10 @@ What the buttons do as standard, as on the tested PEAQ remote:
 | Apps (grid of dots) | `ALL_APPS` | the list of all apps |
 | Person | `PROFILE_SWITCH` | the TV's account page |
 | TV | `GUIDE` | Live TV; inside Live TV it's passed on, for its programme guide |
-| Input (TV with an arrow) | `TV_INPUT` | left alone: the TV's own input picker |
+| Input (TV with an arrow) | `TV_INPUT` | left alone: the TV's own input picker (or Glasshouse's, see below) |
 | Everything else | | left alone |
 
-**Another remote? Set the buttons on the TV.** Settings → **Remote buttons** lists each job (Home, All apps, Control Center, Live TV, Account, and *Off* for a button that should do nothing at all) with the buttons that do it now. Pick one and press the button you want on the remote: from then on it does that job, and nothing it did before. A job can have more than one button. *Remove its buttons* leaves a job without one, and those buttons go back to the TV. *Reset to standard* puts everything back as in the table, after asking.
+**Another remote? Set the buttons on the TV.** Settings → **Remote buttons** lists each job (Home, All apps, Control Center, Live TV, Inputs, Account, and *Off* for a button that should do nothing at all) with the buttons that do it now. Pick one and press the button you want on the remote: from then on it does that job, and nothing it did before. A job can have more than one button. *Remove its buttons* leaves a job without one, and those buttons go back to the TV. *Reset to standard* puts everything back as in the table, after asking.
 
 - Until you change something there, the standard buttons stay exactly as they were, so an update never changes a remote that already works.
 - The arrows, OK, Back, volume, power and the digits can't be given a job: they're needed to use the TV and to type the kids lock PIN.

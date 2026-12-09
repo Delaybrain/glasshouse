@@ -3,6 +3,17 @@
 What changed in each release. The APKs are in [Releases](https://github.com/Delaybrain/glasshouse/releases);
 plans are in the README's [Roadmap](README.md#roadmap).
 
+## 1.3.0 (not released yet)
+
+- **Inputs on glass.** A new job under Settings → Remote buttons, *Inputs*: give it the remote's input
+  button and that opens a glass list at the right, over whatever is on. The home screen, Live TV and
+  the HDMI inputs with their names, icons and green dots; the one on screen is ticked, and the input
+  button again moves down the list. An HDMI input opens in Glasshouse's HDMI player when that's on, so
+  the TV's old banner doesn't show up either. *More sources* opens the TV's own list, for antenna,
+  cable or satellite on their own. Until you pick it, the input button opens the TV's list as before.
+- **Casting that stopped working:** the debloat guide says why (Android 14 froze the cast receiver,
+  and it misses a switch between Wi-Fi and the network cable) and how to fix it.
+
 ## 1.2.0 (2026-11-20)
 
 - **An HDMI player in Glasshouse's look**, if you turn it on (Settings → HDMI inputs; off until you

@@ -14,12 +14,15 @@ import java.util.Map;
 // a TV that already works keeps working. Saved as "code:action,..." in the config prefs (and backups).
 final class RemoteKeys {
     static final String HOME = "home", APPS = "apps", CONTROL = "control", LIVE = "live", ACCOUNT = "account";
+    // INPUTS: Glasshouse's own list of inputs (InputPicker), for the remote's input button. Not a standard
+    // button: the TV's own list stays until it's picked here.
+    static final String INPUTS = "inputs";
     // OFF: the button does nothing at all, for one that only gets in the way (on the Peaq, the voice
     // button opens the TV's remote pairing screen when Google's voice search is turned off).
     static final String OFF = "off";
     // In the order the Remote buttons panel lists them, with their names there.
-    static final String[] ACTIONS = {HOME, APPS, CONTROL, LIVE, ACCOUNT, OFF};
-    static final String[] NAMES = {"Home", "All apps", "Control Center", "Live TV", "Account", "Off"};
+    static final String[] ACTIONS = {HOME, APPS, CONTROL, LIVE, INPUTS, ACCOUNT, OFF};
+    static final String[] NAMES = {"Home", "All apps", "Control Center", "Live TV", "Inputs", "Account", "Off"};
 
     private static final String PREFS = "config", KEY = "keys";
     private static String readFrom; // the saved text the map below was made from

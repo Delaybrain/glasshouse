@@ -134,6 +134,8 @@ public class HomeGuard extends AccessibilityService {
         Intent i;
         if (RemoteKeys.CONTROL.equals(action)) {
             i = new Intent(this, ControlCenter.class);
+        } else if (RemoteKeys.INPUTS.equals(action)) {
+            i = new Intent(this, InputPicker.class).putExtra(InputPicker.FRONT, front);
         } else if (RemoteKeys.ACCOUNT.equals(action)) {
             i = accountSettings(this);
         } else {

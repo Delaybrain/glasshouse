@@ -36,6 +36,7 @@ final class Strings {
         "Home button",
         "No signal on %s", "Turn the device on, or check the cable.", "Without a signal the TV turns off after %d minutes.", "HDMI inputs", "Open HDMI with Glasshouse",
         "PC", "Laptop", "Game console", "TV box", "Blu-ray player", "Receiver", "Camera", "Own name", "TV's own name", "Name for %s",
+        "Inputs", "More sources",
     };
 
     // Keyed by language ("de"), or language-country ("zh-TW") where a country writes it differently.
@@ -70,6 +71,7 @@ final class Strings {
             "زر الرئيسية",
             "لا توجد إشارة على %s", "شغّل الجهاز أو تحقق من الكابل.", "بدون إشارة يتوقف التلفزيون بعد %d دقائق.", "مداخل HDMI", "فتح HDMI باستخدام Glasshouse",
             "حاسوب", "حاسوب محمول", "جهاز ألعاب", "جهاز تلفزيون", "مشغل Blu-ray", "مستقبل صوت", "كاميرا", "اسم خاص", "اسم التلفزيون الأصلي", "اسم لـ %s",
+            "المداخل", "مصادر أخرى",
         });
         LANGS.put("de", new String[] {
             "Einstellungen", "App hinzufügen", "Netzwerk", "Offline", "Ton", "Bild",
@@ -100,6 +102,7 @@ final class Strings {
             "Home-Taste",
             "Kein Signal an %s", "Gerät einschalten oder Kabel prüfen.", "Ohne Signal geht der TV nach %d Minuten aus.", "HDMI-Eingänge", "HDMI mit Glasshouse öffnen",
             "PC", "Laptop", "Spielkonsole", "TV-Box", "Blu-ray-Player", "Receiver", "Kamera", "Eigener Name", "Name vom TV", "Name für %s",
+            "Eingänge", "Weitere Quellen",
         });
         LANGS.put("es", new String[] {
             "Ajustes", "Añadir app", "Red", "Sin conexión", "Sonido", "Imagen",
@@ -132,6 +135,7 @@ final class Strings {
             "Botón de inicio",
             "Sin señal en %s", "Enciende el dispositivo o revisa el cable.", "Sin señal, la TV se apaga tras %d minutos.", "Entradas HDMI", "Abrir HDMI con Glasshouse",
             "PC", "Portátil", "Consola", "Dispositivo TV", "Reproductor Blu-ray", "Receptor", "Cámara", "Nombre propio", "Nombre de la TV", "Nombre para %s",
+            "Entradas", "Más fuentes",
         });
         LANGS.put("fr", new String[] {
             "Paramètres", "Ajouter une app", "Réseau", "Hors ligne", "Son", "Image",
@@ -166,6 +170,7 @@ final class Strings {
             "Bouton Accueil",
             "Aucun signal sur %s", "Allumez l'appareil ou vérifiez le câble.", "Sans signal, la TV s'éteint après %d minutes.", "Entrées HDMI", "Ouvrir le HDMI avec Glasshouse",
             "PC", "Ordinateur portable", "Console de jeux", "Box TV", "Lecteur Blu-ray", "Ampli", "Caméra", "Nom personnalisé", "Nom de la TV", "Nom pour %s",
+            "Entrées", "Autres sources",
         });
         LANGS.put("hi", new String[] {
             "सेटिंग्स", "ऐप जोड़ें", "नेटवर्क", "ऑफ़लाइन", "ध्वनि", "चित्र",
@@ -196,6 +201,7 @@ final class Strings {
             "होम बटन",
             "%s पर कोई सिग्नल नहीं", "डिवाइस चालू करें या केबल जाँचें।", "सिग्नल के बिना टीवी %d मिनट बाद बंद हो जाता है।", "HDMI इनपुट", "HDMI को Glasshouse से खोलें",
             "पीसी", "लैपटॉप", "गेम कंसोल", "टीवी बॉक्स", "ब्लू-रे प्लेयर", "रिसीवर", "कैमरा", "अपना नाम", "टीवी का नाम", "%s के लिए नाम",
+            "इनपुट", "और स्रोत",
         });
         String[] id = {
             "Setelan", "Tambah aplikasi", "Jaringan", "Offline", "Suara", "Gambar",
@@ -228,6 +234,7 @@ final class Strings {
             "Tombol beranda",
             "Tidak ada sinyal di %s", "Nyalakan perangkat atau periksa kabelnya.", "Tanpa sinyal, TV mati setelah %d menit.", "Input HDMI", "Buka HDMI dengan Glasshouse",
             "PC", "Laptop", "Konsol game", "TV box", "Pemutar Blu-ray", "Receiver", "Kamera", "Nama sendiri", "Nama dari TV", "Nama untuk %s",
+            "Input", "Sumber lain",
         };
         LANGS.put("id", id);
         LANGS.put("in", id); // Java's old code for Indonesian, which Android still reports
@@ -263,6 +270,7 @@ final class Strings {
             "Tasto Home",
             "Nessun segnale su %s", "Accendi il dispositivo o controlla il cavo.", "Senza segnale la TV si spegne dopo %d minuti.", "Ingressi HDMI", "Apri HDMI con Glasshouse",
             "PC", "Portatile", "Console", "TV box", "Lettore Blu-ray", "Sintoamplificatore", "Videocamera", "Nome personalizzato", "Nome della TV", "Nome per %s",
+            "Ingressi", "Altre sorgenti",
         });
         LANGS.put("ja", new String[] {
             "設定", "アプリを追加", "ネットワーク", "オフライン", "サウンド", "画像",
@@ -290,6 +298,7 @@ final class Strings {
             "ホームボタン",
             "%s に信号がありません", "機器の電源を入れるか、ケーブルを確認してください。", "信号がないと %d 分後にテレビの電源が切れます。", "HDMI入力", "HDMIをGlasshouseで開く",
             "PC", "ノートPC", "ゲーム機", "TVボックス", "ブルーレイプレーヤー", "AVアンプ", "カメラ", "名前を入力", "テレビの名前", "%s の名前",
+            "入力", "その他の入力",
         });
         LANGS.put("ko", new String[] {
             "설정", "앱 추가", "네트워크", "오프라인", "소리", "화면",
@@ -314,6 +323,7 @@ final class Strings {
             "홈 버튼",
             "%s에 신호 없음", "기기를 켜거나 케이블을 확인하세요.", "신호가 없으면 %d분 후 TV가 꺼집니다.", "HDMI 입력", "Glasshouse로 HDMI 열기",
             "PC", "노트북", "게임기", "TV 박스", "블루레이 플레이어", "리시버", "카메라", "직접 입력", "TV 기본 이름", "%s 이름",
+            "입력", "기타 입력",
         });
         LANGS.put("nl", new String[] {
             "Instellingen", "App toevoegen", "Netwerk", "Offline", "Geluid", "Beeld",
@@ -346,6 +356,7 @@ final class Strings {
             "Homeknop",
             "Geen signaal op %s", "Zet het apparaat aan of controleer de kabel.", "Zonder signaal gaat de tv na %d minuten uit.", "HDMI-ingangen", "HDMI openen met Glasshouse",
             "Pc", "Laptop", "Spelcomputer", "Tv-box", "Blu-ray-speler", "Receiver", "Camera", "Eigen naam", "Naam van de tv", "Naam voor %s",
+            "Ingangen", "Meer bronnen",
         });
         LANGS.put("pl", new String[] {
             "Ustawienia", "Dodaj aplikację", "Sieć", "Offline", "Dźwięk", "Obraz",
@@ -378,6 +389,7 @@ final class Strings {
             "Przycisk ekranu głównego",
             "Brak sygnału na %s", "Włącz urządzenie lub sprawdź kabel.", "Bez sygnału telewizor wyłączy się po %d minutach.", "Wejścia HDMI", "Otwieraj HDMI w Glasshouse",
             "PC", "Laptop", "Konsola", "Przystawka TV", "Odtwarzacz Blu-ray", "Amplituner", "Kamera", "Własna nazwa", "Nazwa z telewizora", "Nazwa dla %s",
+            "Wejścia", "Więcej źródeł",
         });
         LANGS.put("pt", new String[] { // Brazilian Portuguese
             "Configurações", "Adicionar app", "Rede", "Sem conexão", "Som", "Imagem",
@@ -410,6 +422,7 @@ final class Strings {
             "Botão Início",
             "Sem sinal em %s", "Ligue o aparelho ou verifique o cabo.", "Sem sinal, a TV desliga após %d minutos.", "Entradas HDMI", "Abrir HDMI com o Glasshouse",
             "PC", "Notebook", "Console de jogos", "TV box", "Player Blu-ray", "Receiver", "Câmera", "Nome próprio", "Nome da TV", "Nome para %s",
+            "Entradas", "Mais fontes",
         });
         LANGS.put("ru", new String[] {
             "Настройки", "Добавить", "Сеть", "Нет сети", "Звук", "Изображение",
@@ -442,6 +455,7 @@ final class Strings {
             "Кнопка «Домой»",
             "Нет сигнала на %s", "Включите устройство или проверьте кабель.", "Без сигнала телевизор выключится через %d мин.", "Входы HDMI", "Открывать HDMI в Glasshouse",
             "ПК", "Ноутбук", "Игровая приставка", "ТВ-приставка", "Blu-ray-плеер", "Ресивер", "Камера", "Своё название", "Название от ТВ", "Название для %s",
+            "Входы", "Другие источники",
         });
         LANGS.put("tr", new String[] {
             "Ayarlar", "Uygulama ekle", "Ağ", "Çevrimdışı", "Ses", "Görüntü",
@@ -473,6 +487,7 @@ final class Strings {
             "Ana ekran tuşu",
             "%s girişinde sinyal yok", "Cihazı açın veya kabloyu kontrol edin.", "Sinyal yoksa TV %d dakika sonra kapanır.", "HDMI girişleri", "HDMI'yi Glasshouse ile aç",
             "PC", "Dizüstü bilgisayar", "Oyun konsolu", "TV kutusu", "Blu-ray oynatıcı", "Alıcı", "Kamera", "Özel ad", "TV'nin adı", "%s için ad",
+            "Girişler", "Diğer kaynaklar",
         });
         LANGS.put("uk", new String[] {
             "Налаштування", "Додати додаток", "Мережа", "Офлайн", "Звук", "Зображення",
@@ -504,6 +519,7 @@ final class Strings {
             "Кнопка «Додому»",
             "Немає сигналу на %s", "Увімкніть пристрій або перевірте кабель.", "Без сигналу телевізор вимкнеться через %d хв.", "Входи HDMI", "Відкривати HDMI у Glasshouse",
             "ПК", "Ноутбук", "Ігрова приставка", "ТВ-приставка", "Blu-ray-плеєр", "Ресивер", "Камера", "Власна назва", "Назва від ТБ", "Назва для %s",
+            "Входи", "Інші джерела",
         });
         LANGS.put("zh", new String[] { // Simplified Chinese
             "设置", "添加应用", "网络", "未联网", "声音", "图像",
@@ -528,6 +544,7 @@ final class Strings {
             "主页按钮",
             "%s 无信号", "请打开设备或检查线缆。", "无信号时电视将在 %d 分钟后关闭。", "HDMI 输入", "用 Glasshouse 打开 HDMI",
             "电脑", "笔记本电脑", "游戏机", "电视盒子", "蓝光播放器", "功放", "摄像机", "自定义名称", "电视原名", "%s 的名称",
+            "输入源", "更多信号源",
         });
         String[] hant = { // Traditional Chinese
             "設定", "新增應用程式", "網路", "離線", "音效", "影像",
@@ -552,6 +569,7 @@ final class Strings {
             "主畫面按鈕",
             "%s 無訊號", "請開啟裝置或檢查線材。", "無訊號時電視會在 %d 分鐘後關閉。", "HDMI 輸入", "用 Glasshouse 開啟 HDMI",
             "電腦", "筆記型電腦", "遊戲機", "電視盒", "藍光播放器", "擴大機", "攝影機", "自訂名稱", "電視原名", "%s 的名稱",
+            "輸入來源", "更多訊號源",
         };
         LANGS.put("zh-TW", hant);
         LANGS.put("zh-HK", hant);

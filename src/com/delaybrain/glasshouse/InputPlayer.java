@@ -39,6 +39,7 @@ public class InputPlayer extends Activity {
     static final String INPUT = "input";       // the input to show, an extra
     static final String PREF = "hdmiPlayer";   // true: the home screen's HDMI pills open this
     static String lastShown;                   // the input shown last, so Home comes back on its pill
+    static InputPlayer active;                 // the one on screen, for the input list (InputPicker)
 
     private static final long NO_PICTURE_MS = 3000, BADGE_MS = 4500, STRIP_MS = 6000;
     private static final int STANDBY_MIN = 10;
@@ -99,9 +100,27 @@ public class InputPlayer extends Activity {
         tv.setOnUnhandledInputEventListener(ev -> ev instanceof KeyEvent && ourKey((KeyEvent) ev));
         root.addView(tv, new FrameLayout.LayoutParams(-1, -1));
         setContentView(root);
+        active = this;
         String id = getIntent().getStringExtra(INPUT);
         if (id == null) { finish(); return; }
         tune(id);
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (active == this) active = null;
+    }
+
+    // The input on screen, for the input list to mark.
+    String current() {
+        return current;
+    }
+
+    // Another input, picked in the input list: switch here, without a second player.
+    void show(String id) {
+        closeStrip();
+        if (!id.equals(current)) tune(id);
     }
 
     @Override
