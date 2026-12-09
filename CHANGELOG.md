@@ -3,7 +3,7 @@
 What changed in each release. The APKs are in [Releases](https://github.com/Delaybrain/glasshouse/releases);
 plans are in the README's [Roadmap](README.md#roadmap).
 
-## 1.3.0 (not released yet)
+## 1.3.0 (2026-12-09)
 
 - **Inputs on glass.** A new job under Settings → Remote buttons, *Inputs*: give it the remote's input
   button and that opens a glass list at the right, over whatever is on. The home screen, Live TV and
