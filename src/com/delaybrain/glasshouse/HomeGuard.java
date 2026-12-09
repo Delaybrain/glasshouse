@@ -28,6 +28,7 @@ import java.util.Set;
 public class HomeGuard extends AccessibilityService {
     private static final long WAIT_MS = 350;
     private final Handler handler = new Handler(Looper.getMainLooper());
+    private PowerCard power; // Glasshouse's card over Android's "shut down?" dialog
     private TimeoutGuard timeouts; // keeps Control Center's screensaver and sleep waits as picked
     private final Set<String> otherHomes = new HashSet<>();
     private final Runnable bringHome = () -> {
@@ -41,6 +42,8 @@ public class HomeGuard extends AccessibilityService {
     protected void onServiceConnected() {
         findOtherHomes();
         running = this;
+        power = new PowerCard(this);
+        handler.postDelayed(power::prepare, 5000); // built ahead, so it's up at once when needed
         offTimerAt(getSharedPreferences("config", 0).getLong("offAt", 0)); // a timer set before a restart
         timeouts = new TimeoutGuard(this, handler, () -> front);
         timeouts.start();
@@ -52,6 +55,7 @@ public class HomeGuard extends AccessibilityService {
     @Override
     public boolean onUnbind(Intent intent) {
         running = null;
+        if (power != null) power.hide();
         if (timeouts != null) timeouts.stop();
         handler.removeCallbacks(sleepNow); // the saved time stays, for when the service is back
         handler.removeCallbacks(warn);
@@ -112,6 +116,9 @@ public class HomeGuard extends AccessibilityService {
     @Override
     protected boolean onKeyEvent(KeyEvent e) {
         if (learning != null) return learn(e);
+        // Home over the power card: the shutdown is off, then Home does what it always does.
+        if (power != null && power.showing() && e.getKeyCode() == KeyEvent.KEYCODE_HOME
+                && e.getAction() == KeyEvent.ACTION_DOWN) power.cancel();
         String action = RemoteKeys.action(this, e.getKeyCode());
         if (action == null) return false;
         if (RemoteKeys.OFF.equals(action)) return true; // swallowed: neither we nor the TV do anything
@@ -217,7 +224,13 @@ public class HomeGuard extends AccessibilityService {
         if (e.getEventType() != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
                 || e.getPackageName() == null || e.getClassName() == null) return;
         String pkg = e.getPackageName().toString();
-        if (!pkg.equals("com.android.systemui")) front = pkg; // System UI is only a toast or the volume bar
+        // Holding the power button: Android's "shut down?" dialog gets Glasshouse's card in front of it.
+        if (power != null && PowerCard.isShutdownQuestion(e)) {
+            if (power.mayShow()) power.show(e.getEventTime());
+            return;
+        }
+        // System UI is only a toast or the volume bar, "android" a system dialog: neither is an app in front.
+        if (!pkg.equals("com.android.systemui") && !pkg.equals("android")) front = pkg;
         if (VOICE_PAIRING.equals(pkg + "/" + e.getClassName()) && !voiceSearchOn()) {
             performGlobalAction(GLOBAL_ACTION_BACK);
             return;

@@ -36,6 +36,7 @@ Turning off system apps (the cleanup) or Google TV's own home screen is where th
 - **Remote buttons that work.** Home, the settings gear, the apps button and the TV button are caught before Google TV takes them (an accessibility service, *HomeGuard*). Hold Home for the apps you used last. Another remote? Set which button does what on the TV, under Settings → Remote buttons.
 - **Control Center** on the gear button: Bluetooth, network, picture, sound, an off timer, when the screensaver and sleep start.
 - **Inputs on glass**, if you like: give the remote's input button the job *Inputs* (Settings → Remote buttons) and it opens a glass list over whatever is on, with the home screen, Live TV and your HDMI inputs by name, and the TV's own list for antenna, cable or satellite.
+- **Turning off on glass.** Holding the power button asks *Turn the TV off?* on a glass card instead of Android's plain question (HomeGuard answers Android's question for you, so it really shuts down).
 - **Kids lock.** A PIN for the apps you pick. It also asks when an app is opened by voice or a link.
 - **Photos from your phone.** Scan a QR code on the TV, pick photos on your phone (or drop them in on a computer) for the screensaver or the wallpaper. A tiny web server runs on the TV only while that card is open.
 - **Screensaver** with a big clock over your apps' colours, or your photos.

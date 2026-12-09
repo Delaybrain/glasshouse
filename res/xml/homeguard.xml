@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- HomeGuard sees which window comes to the front, and the remote buttons it has a job for (RemoteKeys)
-     buttons before Android hands them to Google TV's home screen. It reads no screen content. -->
+     buttons before Android hands them to Google TV's home screen. It reads no screen content: only the name a window announces when it comes up (so it knows Android's
+     "shut down?" question, PowerCard), and nothing from the windows themselves. -->
 <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
     android:accessibilityEventTypes="typeWindowStateChanged"
     android:accessibilityFeedbackType="feedbackGeneric"

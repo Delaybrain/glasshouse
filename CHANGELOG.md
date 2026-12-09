@@ -11,6 +11,8 @@ plans are in the README's [Roadmap](README.md#roadmap).
   button again moves down the list. An HDMI input opens in Glasshouse's HDMI player when that's on, so
   the TV's old banner doesn't show up either. *More sources* opens the TV's own list, for antenna,
   cable or satellite on their own. Until you pick it, the input button opens the TV's list as before.
+- **Turning off on glass.** Holding the power button brings Android's plain "shut down?" question; with
+  HomeGuard on, a glass card covers it at once and answers it for you, *Turn off* or *Cancel*.
 - **Casting that stopped working:** the debloat guide says why (Android 14 froze the cast receiver,
   and it misses a switch between Wi-Fi and the network cable) and how to fix it.
 
