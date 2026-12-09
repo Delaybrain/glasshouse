@@ -226,7 +226,8 @@ public class HomeGuard extends AccessibilityService {
         String pkg = e.getPackageName().toString();
         // Holding the power button: Android's "shut down?" dialog gets Glasshouse's card in front of it.
         if (power != null && PowerCard.isShutdownQuestion(e)) {
-            if (power.mayShow()) power.show(e.getEventTime());
+            if (power.answering()) power.fire(); // it has the buttons back: now it gets the answer
+            else if (power.mayShow()) power.show(e.getEventTime());
             return;
         }
         // System UI is only a toast or the volume bar, "android" a system dialog: neither is an app in front.

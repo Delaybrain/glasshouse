@@ -201,8 +201,29 @@ final class PowerCard {
         } catch (Exception e) {
             hide(); // then as before: the card first, the answer after
         }
-        handler.postDelayed(() -> service.performGlobalAction(action), 150);
-        handler.postDelayed(this::hide, 600);
+        // The dialog announces itself again once it has the buttons back (HomeGuard then calls fire()); if
+        // that doesn't come, the answer goes anyway after a while.
+        pending = action;
+        handler.postDelayed(this::fire, 700);
+        android.util.Log.i("HomeGuard", "power card answered " + action);
+    }
+
+    private int pending = -1;
+
+    // Android's dialog is in front again, with the buttons: true while an answer waits for it.
+    boolean answering() {
+        return pending >= 0;
+    }
+
+    // Sends the waiting answer to Android's dialog, then the card goes.
+    void fire() {
+        if (pending < 0) return;
+        int action = pending;
+        pending = -1;
+        handler.removeCallbacksAndMessages(null);
+        boolean done = service.performGlobalAction(action);
+        android.util.Log.i("HomeGuard", "power card sent " + action + " " + done);
+        handler.postDelayed(this::hide, 500);
     }
 
     private long quietUntil;
@@ -214,6 +235,7 @@ final class PowerCard {
 
     void hide() {
         handler.removeCallbacksAndMessages(null);
+        pending = -1;
         if (shown == null) return;
         try { wm.removeView(shown); } catch (Exception ignored) {}
         shown = null;
